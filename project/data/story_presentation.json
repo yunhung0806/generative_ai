@@ -1,0 +1,82 @@
+{
+  "note": "此檔只管理共用場景的視覺與人物層級，不改變 story.json 的事件、選項、狀態或結局規則。",
+  "scenes": {
+    "scene_1": {
+      "background_image": "assets/story/scene_1_banquet.png",
+      "scene_type": "opening",
+      "location": "榮府花廳",
+      "time": "暮春午後",
+      "atmosphere": "滿席笑語未歇，唯獨那一處空下的座次，讓花廳忽然顯得過分安靜。",
+      "character_state": "沒有立刻開口，正在觀察席間誰先看向你",
+      "fixed_support": ["席間親友"],
+      "background_people": ["家族主事者", "往來僕役"],
+      "conflict": "在家族聚會中面對刻意冷落"
+    },
+    "scene_2": {
+      "background_image": "assets/story/scene_2_poetry.png",
+      "scene_type": "conflict",
+      "location": "大觀園詩亭",
+      "time": "次日上午",
+      "atmosphere": "墨香與花氣交纏，眾人談笑從容，落在紙上的每一字卻都暗自較量。",
+      "character_state": "翻看眾人的詩稿，也在等你如何落筆",
+      "fixed_support": ["詩社競爭者"],
+      "background_people": ["詩社成員", "園中僕役"],
+      "conflict": "在詩社競爭中選擇如何展現自己"
+    },
+    "scene_3": {
+      "background_image": "assets/story/scene_3_rumor.png",
+      "scene_type": "dialogue",
+      "location": "園中長廊",
+      "time": "第三日黃昏",
+      "atmosphere": "風把零碎耳語送過長廊；每個人都像只聽見一半，卻已準備相信全部。",
+      "character_state": "壓低聲音，正辨認流言從何處而來",
+      "fixed_support": ["傳遞消息的友人"],
+      "background_people": ["府中管事", "議論此事的僕役"],
+      "conflict": "處理無法確認來源的流言"
+    },
+    "scene_4": {
+      "background_image": "assets/story/scene_4_alliance.png",
+      "scene_type": "dialogue",
+      "location": "偏廳茶室",
+      "time": "第四日入夜",
+      "atmosphere": "兩盞茶仍冒著熱氣，對方說得客氣，桌上的沉默卻比承諾更有分量。",
+      "character_state": "留意著你的停頓，等待你表明立場",
+      "fixed_support": ["拉攏你的掌事親族"],
+      "background_people": ["不同立場的家族成員"],
+      "conflict": "在權力拉攏中決定是否表明立場"
+    },
+    "scene_5": {
+      "background_image": "assets/story/scene_5_medicine.png",
+      "scene_type": "conflict",
+      "location": "府中藥材庫房",
+      "time": "第五日午後",
+      "atmosphere": "藥櫃與帳冊都能清點，唯有人情與責任，很難放在同一桿秤上。",
+      "character_state": "在衡量情義、證據與家規各自的重量",
+      "fixed_support": ["好友青禾"],
+      "background_people": ["庫房管事", "等待處置的僕役"],
+      "conflict": "在好友與家族規矩之間作出選擇"
+    },
+    "scene_6": {
+      "background_image": "assets/story/scene_6_marriage.png",
+      "scene_type": "decision",
+      "location": "榮府正廳",
+      "time": "第六日傍晚",
+      "atmosphere": "紅燭照亮了被安排好的前程，也把那些從未被問過的心意映得更加清楚。",
+      "character_state": "沒有替你回答，正等你說出願意承擔的選擇",
+      "fixed_support": ["提出安排的家中長輩"],
+      "background_people": ["婚事對象的家人", "傳話管事"],
+      "conflict": "面對由長輩安排的人生與婚姻"
+    },
+    "scene_7": {
+      "background_image": "assets/story/scene_7_decline.png",
+      "scene_type": "decision",
+      "location": "大觀園舊徑",
+      "time": "第七日薄暮",
+      "atmosphere": "門扉漸閉、舊人將散；繁華退去之後，去留才真正成為自己的問題。",
+      "character_state": "與你一同看著園子沉入暮色，等待最後的決定",
+      "fixed_support": ["準備離散的舊友"],
+      "background_people": ["被遣散的僕役", "各自尋找去處的族人"],
+      "conflict": "在賈府衰敗時決定留下或離開"
+    }
+  }
+}

@@ -1,0 +1,394 @@
+{
+  "title": "花影浮沉：大觀園七日抉擇",
+  "premise": "你以最相近人物的文本特徵為觀察參照，在賈府由盛轉衰的七個關鍵時刻作出選擇。前面的態度會形成盟友、流言、立場與退路，並改變後續事件。",
+  "survival_threshold": 15,
+  "survival_state": "emotional_stability",
+  "survival_note": "五項狀態若累積到過高或過低的極端，可能觸發特殊的提前結局。心力只是敘事壓力指標，不是心理健康診斷。",
+  "special_endings": {
+    "default_min_choices": 3,
+    "rules": [
+      {"state": "emotional_stability", "direction": "low", "threshold": 15, "ending": "身心耗竭型"},
+      {"state": "self_protection", "direction": "low", "threshold": 46, "min_choices": 6, "ending": "毫無退路型"},
+      {"state": "trust", "direction": "low", "threshold": 15, "min_choices": 5, "ending": "孤立離園型"},
+      {"state": "family_reputation", "direction": "low", "threshold": 15, "min_choices": 5, "ending": "家門難容型"},
+      {"state": "personal_freedom", "direction": "low", "threshold": 15, "min_choices": 5, "ending": "命運代定型"},
+      {"state": "emotional_stability", "direction": "high", "threshold": 85, "min_choices": 6, "ending": "定心破局型"},
+      {"state": "trust", "direction": "high", "threshold": 90, "ending": "眾友相扶型"},
+      {"state": "family_reputation", "direction": "high", "threshold": 85, "min_choices": 5, "ending": "家門倚重型"},
+      {"state": "personal_freedom", "direction": "high", "threshold": 90, "min_choices": 6, "ending": "自立門戶型"},
+      {"state": "self_protection", "direction": "high", "threshold": 95, "min_choices": 6, "ending": "持證身退型"}
+    ]
+  },
+  "initial_states": {"trust": 50, "family_reputation": 50, "personal_freedom": 50, "emotional_stability": 60, "self_protection": 50},
+  "state_labels": {"trust": "人脈值", "family_reputation": "聲望值", "personal_freedom": "自主值", "emotional_stability": "心力值", "self_protection": "自保能力"},
+  "state_explanations": {
+    "trust": "府內外願意信任、支持你的人際網絡",
+    "family_reputation": "家中長輩與主事者對你的觀感",
+    "personal_freedom": "你能否依照自己的意願安排生活",
+    "emotional_stability": "承受壓力並繼續行動的敘事資源，不是心理量表",
+    "self_protection": "保留證據、退路與界線的能力"
+  },
+  "scenes": [
+    {
+      "id": "scene_1",
+      "title": "第一關：席間冷落",
+      "text": "家族賞花宴上，主事者刻意漏掉你的座次與茶點。席間人人看見，卻都等著你先露出窘態。你知道這不只是疏忽，也可能是對你身分與分量的試探。",
+      "options": [
+        {
+          "id": "s1a", "text": "平靜指出座次有誤，請管事當場補正",
+          "response": "你沒有發怒，卻讓所有人知道你不接受無聲的貶低。長輩覺得你有膽識，也有人嫌你使場面難堪。",
+          "effects": {"trust": 2, "family_reputation": -3, "personal_freedom": 8, "emotional_stability": 2, "self_protection": 3},
+          "tags": ["awakening"], "sets_flags": ["stood_ground"],
+          "reason": "你以公開而克制的方式維護界線，增加自主但承擔家族觀感風險。"
+        },
+        {
+          "id": "s1b", "text": "先與身旁友人談笑，宴後再詢問真正原因",
+          "response": "你沒有讓冷落主宰整場宴席。一位友人主動為你留座，並答應替你打聽消息。",
+          "effects": {"trust": 12, "family_reputation": 3, "personal_freedom": 1, "emotional_stability": 7, "self_protection": 5},
+          "tags": ["emotional", "pragmatic"], "sets_flags": ["found_ally"],
+          "reason": "你先維持關係與情緒，再透過可信任的人查明局勢。"
+        },
+        {
+          "id": "s1c", "text": "假裝沒有察覺，提早離席以免再受難堪",
+          "response": "你避開更多刺探，也沒有給對方可利用的失態；然而旁人把你的離席理解成默認。",
+          "effects": {"trust": -6, "family_reputation": -4, "personal_freedom": -3, "emotional_stability": -12, "self_protection": 12},
+          "tags": ["protective"], "sets_flags": ["withdrew_at_feast"],
+          "reason": "你換得短期安全，卻把孤立與未說出口的委屈留給自己。"
+        }
+      ]
+    },
+    {
+      "id": "scene_2",
+      "title": "第二關：詩社鋒芒",
+      "text": "大觀園詩社以海棠為題。眾人既期待佳句，也暗中比較才情與出身；勝負可能成為新的談資。",
+      "variants": [
+        {"condition": {"flags_all": ["found_ally"]}, "text": "昨日替你留座的友人悄悄遞來一張押韻提示，表示願與你並肩。"},
+        {"condition": {"flags_all": ["withdrew_at_feast"]}, "text": "有人拿你昨日早退的事試探，似乎希望你今日再次退讓。"}
+      ],
+      "options": [
+        {
+          "id": "s2a", "text": "寫下帶有身世感的銳利詩句，不刻意收斂鋒芒",
+          "response": "你的詩令人難忘，也使幾位長輩覺得其中另有所指。",
+          "effects": {"trust": 4, "family_reputation": -4, "personal_freedom": 10, "emotional_stability": 1, "self_protection": -3},
+          "tags": ["awakening"], "sets_flags": ["bold_poem"],
+          "conditional_effects": [
+            {"condition": {"flags_all": ["found_ally"]}, "effects": {"trust": 6, "emotional_stability": 4}, "response_addon": "友人公開稱讚詩意，替你擋下『怨望』的指責。"}
+          ],
+          "reason": "你把真實感受放進作品，獲得表達自由，也留下被曲解的可能。"
+        },
+        {
+          "id": "s2b", "text": "先肯定對手的佳句，再拿出自己的作品公平競爭",
+          "response": "你沒有壓低別人的光彩，反而使詩社氣氛更好；一位原本的競爭者開始尊重你。",
+          "effects": {"trust": 12, "family_reputation": 6, "personal_freedom": 2, "emotional_stability": 6, "self_protection": 2},
+          "tags": ["emotional"], "sets_flags": ["generous_poet"],
+          "reason": "你以承認他人的方式建立人脈，並未放棄自己的表現機會。"
+        },
+        {
+          "id": "s2c", "text": "故意寫得平淡，避免成為眾人議論的焦點",
+          "response": "你沒有招來嫉妒，但也錯過一次讓人重新認識你的機會。",
+          "effects": {"trust": -5, "family_reputation": 1, "personal_freedom": -5, "emotional_stability": -10, "self_protection": 10},
+          "tags": ["protective"], "sets_flags": ["hid_talent"],
+          "reason": "你以隱藏能力換取安全，代價是自我壓抑與可見度下降。"
+        }
+      ]
+    },
+    {
+      "id": "scene_3",
+      "title": "第三關：流言入園",
+      "text": "府中忽然流傳你『不知分寸、另有盤算』。傳言沒有署名，卻已從丫鬟口中進了管事耳裡。",
+      "variants": [
+        {"condition": {"flags_all": ["bold_poem"]}, "text": "有人斷章取義，把你的詩說成對長輩與家族現狀的不滿。"},
+        {"condition": {"flags_all": ["generous_poet"]}, "text": "詩社中受你肯定的人主動來報信，說流言最初來自席間嫉妒你的人。"},
+        {"condition": {"flags_all": ["hid_talent"]}, "text": "你越是退讓，流言反而越把你的沉默解釋成心虛。"}
+      ],
+      "options": [
+        {
+          "id": "s3a", "text": "在眾人面前說明事實，要求散播者提出證據",
+          "response": "你的直接讓流言暫時停住，但也把衝突推到檯面上。",
+          "effects": {"trust": 3, "family_reputation": -2, "personal_freedom": 8, "emotional_stability": -3, "self_protection": 3},
+          "tags": ["awakening"], "sets_flags": ["publicly_refuted_rumor"],
+          "conditional_effects": [
+            {"condition": {"state_gte": {"family_reputation": 55}}, "effects": {"family_reputation": 8, "trust": 4}, "response_addon": "你先前累積的聲望使幾位長輩願意為你作證，公開澄清反而提高了可信度。"}
+          ],
+          "reason": "你選擇公開界定事實，但效果會受到先前聲望影響。"
+        },
+        {
+          "id": "s3b", "text": "請可信任的人分頭追查來源，再私下出示證據",
+          "response": "你找到了流言傳遞的兩個環節，讓管事知道事情的真相。",
+          "effects": {"trust": 7, "family_reputation": 5, "personal_freedom": 1, "emotional_stability": 4, "self_protection": 9},
+          "tags": ["pragmatic"], "sets_flags": ["kept_evidence"],
+          "conditional_effects": [
+            {"condition": {"flags_any": ["found_ally", "generous_poet"]}, "effects": {"trust": 7, "emotional_stability": 3}, "response_addon": "你先前結下的友誼提供了關鍵證詞，查證比預期順利。"}
+          ],
+          "reason": "你把人脈轉化為證據與保護，先前的善意可能在此形成回報。"
+        },
+        {
+          "id": "s3c", "text": "不作解釋，盼流言隨時間自行消散",
+          "response": "風聲一時變小，卻沒有真正消失；你開始反覆猜測每個人的眼神。",
+          "effects": {"trust": -8, "family_reputation": -7, "personal_freedom": -4, "emotional_stability": -12, "self_protection": 6},
+          "tags": ["protective"], "sets_flags": ["rumor_unanswered"],
+          "reason": "沉默降低正面衝突，卻讓他人替你定義故事，也消耗心力。"
+        }
+      ]
+    },
+    {
+      "id": "scene_4",
+      "title": "第四關：暗中拉攏",
+      "text": "一位掌事親族私下邀你喝茶，暗示府中將重新分配權力，希望你在長輩面前支持他。作為交換，他願意替你壓下流言並安排更好的位置。",
+      "variants": [
+        {"condition": {"state_gte": {"trust": 65}}, "text": "你的交遊已受到注意；對方既想借重你，也忌憚你身後的人脈。"},
+        {"condition": {"flags_all": ["kept_evidence"]}, "text": "你手上的流言證據，使這場拉攏不只是人情，也成了一次情報交換。"}
+      ],
+      "options": [
+        {
+          "id": "s4a", "text": "明白拒絕，表示不願用私下交易換取清白",
+          "response": "對方收起笑意，卻也知道你有清楚底線。幾位知情者因此更信任你。",
+          "effects": {"trust": 7, "family_reputation": -5, "personal_freedom": 10, "emotional_stability": 1, "self_protection": -5},
+          "tags": ["awakening", "emotional"], "sets_flags": ["refused_faction"],
+          "reason": "你保留價值界線與自主，卻失去一個短期權力保護。"
+        },
+        {
+          "id": "s4b", "text": "答應支持他，但要求先改善下人待遇與帳目透明",
+          "response": "你換得改革承諾，也正式被視為某一方的人。",
+          "effects": {"trust": 2, "family_reputation": 9, "personal_freedom": -5, "emotional_stability": 2, "self_protection": 7},
+          "tags": ["pragmatic"], "sets_flags": ["joined_reform_faction"],
+          "reason": "你以立場交換具體改革，但往後必須承擔陣營關係。"
+        },
+        {
+          "id": "s4c", "text": "暫不表態，記下條件並觀察他還拉攏了誰",
+          "response": "你沒有立刻得罪任何一方，也看見一張更完整的權力網。長期懸而未決卻使你疲憊。",
+          "effects": {"trust": -1, "family_reputation": 1, "personal_freedom": 2, "emotional_stability": -5, "self_protection": 12},
+          "tags": ["protective", "pragmatic"], "sets_flags": ["mapped_factions"],
+          "conditional_effects": [
+            {"condition": {"flags_all": ["kept_evidence"]}, "effects": {"self_protection": 6, "family_reputation": 3}, "response_addon": "你把新情報與先前證據交叉比對，發現流言也與權力重分配有關。"}
+          ],
+          "reason": "你延後承諾以換取資訊，安全提高但壓力仍累積。"
+        }
+      ]
+    },
+    {
+      "id": "scene_5",
+      "title": "第五關：家族與好友",
+      "text": "你的好友青禾被指控私自把庫房藥材送給府外病童。她承認送藥，卻說那些藥即將過期，且曾口頭請示。家族要求你作證，並暗示重罰她能維持規矩。",
+      "variants": [
+        {"condition": {"flags_all": ["joined_reform_faction"]}, "text": "拉攏你的親族提醒：這正是證明你『站對一邊』的機會。"},
+        {"condition": {"flags_any": ["found_ally", "generous_poet"]}, "text": "先前受過你善意的人悄悄表示，只要你開口，他們願共同查驗庫房記錄。"},
+        {"condition": {"flags_all": ["rumor_unanswered"]}, "text": "有人把你尚未澄清的流言與青禾一事連在一起，聲稱你們早有私心。"}
+      ],
+      "options": [
+        {
+          "id": "s5a", "text": "替青禾作證並要求查驗藥材期限與請示記錄",
+          "response": "你沒有否認她違反程序，而是要求把動機、損失與責任一起查清。",
+          "effects": {"trust": 14, "family_reputation": -7, "personal_freedom": 7, "emotional_stability": 3, "self_protection": -4},
+          "tags": ["emotional", "awakening"], "sets_flags": ["protected_friend"],
+          "conditional_effects": [
+            {"condition":{"flags_any":["hearing_companion","hearing_gate","hearing_scribe","hearing_keeper","hearing_porter"]},"effects":{"family_reputation":2},"response_addon":"你請來的人把所見落了名。長輩另留一欄記證詞，青禾的口供終於有了對照。"},
+            {"condition": {"flags_any": ["found_ally", "generous_poet"]}, "effects": {"trust": 8, "family_reputation": 5, "emotional_stability": 4}, "response_addon": "數名友人共同找出即將過期的清單，使你的辯護不再只是感情用事。"}
+          ],
+          "reason": "你保護朋友，也用證據讓情感立場具備公共說服力。"
+        },
+        {
+          "id": "s5b", "text": "主張青禾補做程序、承擔輕責，家族同時公開藥材規則",
+          "response": "青禾沒有全身而退，但避免了重罰；府中也第一次把模糊的口頭規矩寫成條文。",
+          "effects": {"trust": 5, "family_reputation": 11, "personal_freedom": 1, "emotional_stability": 6, "self_protection": 6},
+          "tags": ["pragmatic"], "sets_flags": ["reformed_rules"],
+          "conditional_effects":[{"condition":{"flags_any":["hearing_scribe","hearing_keeper","hearing_porter"]},"effects":{"family_reputation":2},"response_addon":"案上的證詞成了新藥簿的第一條附記：送達、核准、補登各記各的時辰。"}],
+          "reason": "你以有限責任換取制度改善，維持家族與友人的最低信任。"
+        },
+        {
+          "id": "s5c", "text": "依家族要求指證青禾，保住自己的位置",
+          "response": "長輩稱讚你識大體，青禾卻不再向你解釋。你保住位置，也清楚失去了一段信任。",
+          "effects": {"trust": -18, "family_reputation": 14, "personal_freedom": -7, "emotional_stability": -12, "self_protection": 14},
+          "tags": ["protective"], "sets_flags": ["sacrificed_friend"],
+          "conditional_effects":[{"condition":{"flags_all":["hearing_companion"]},"effects":{"trust":-3},"response_addon":"一同署名的人聽見你轉而指證青禾，只伸手按住了那份證詞。紙沒有收回，你們卻沒有再並肩站著。"}],
+          "reason": "你以關係和心力換取家族認可與自身安全。"
+        }
+      ]
+    },
+    {
+      "id": "scene_6",
+      "title": "第六關：被安排的人生",
+      "text": "長輩替你安排一樁婚事，對方家世能挽救府中部分財務。你只見過對方一次；家族稱這是你的責任，也說拒絕會連累眾人。",
+      "variants": [
+        {"condition": {"state_gte": {"personal_freedom": 65}}, "text": "一路累積的自主使你已能想像婚姻以外的生活，不再只看見服從或決裂。"},
+        {"condition": {"state_gte": {"family_reputation": 65, "trust": 65}}, "text": "你的聲望與人脈讓長輩不得不認真聽取你的條件。"},
+        {"condition": {"flags_all": ["sacrificed_friend"]}, "text": "失去青禾信任後，你開始懷疑：若再次只為家族犧牲，最後還剩下多少自己？"}
+      ],
+      "options": [
+        {
+          "id": "s6a", "text": "接受安排，把挽救家族放在個人願望之前",
+          "response": "家族暫時安心，婚事也帶來資源；你的生活方向卻被更牢地寫進別人的計畫。",
+          "effects": {"trust": 1, "family_reputation": 16, "personal_freedom": -18, "emotional_stability": -8, "self_protection": 8},
+          "tags": ["protective", "pragmatic"], "sets_flags": ["accepted_marriage"],
+          "reason": "你以自主與部分心力換取家族安全和現實資源。"
+        },
+        {
+          "id": "s6b", "text": "要求延後婚期，先與對方見面並談妥生活與財務界線",
+          "response": "你沒有立即否定家族責任，而是把自己從被安排的物件變成談判者。",
+          "effects": {"trust": 5, "family_reputation": 3, "personal_freedom": 9, "emotional_stability": 4, "self_protection": 8},
+          "tags": ["pragmatic", "emotional"], "sets_flags": ["negotiated_marriage"],
+          "conditional_effects": [
+            {"condition": {"state_gte": {"family_reputation": 65, "trust": 65}}, "effects": {"personal_freedom": 8, "family_reputation": 5}, "response_addon": "你累積的聲望與支持者讓條件被正式記錄，而不是一句敷衍。"}
+          ],
+          "reason": "你嘗試把二選一改造成可協商的條件，過去累積的資源會影響成效。"
+        },
+        {
+          "id": "s6c", "text": "拒絕婚事，提出離府求學或自立的具體計畫",
+          "response": "長輩震怒，但你的決定不只是逃離，而是一份包含住處、收入與同行者的計畫。",
+          "effects": {"trust": -3, "family_reputation": -15, "personal_freedom": 20, "emotional_stability": -4, "self_protection": -3},
+          "tags": ["awakening"], "sets_flags": ["refused_marriage"],
+          "conditional_effects": [
+            {"condition": {"state_gte": {"personal_freedom": 65}}, "effects": {"trust": 7, "emotional_stability": 6, "self_protection": 5}, "response_addon": "你先前培養的自主與能力使計畫更可信，也有朋友願意提供落腳處。"}
+          ],
+          "reason": "你以短期衝突換取人生方向，能否站穩取決於過去是否建立自主與退路。"
+        }
+      ]
+    },
+    {
+      "id": "scene_7",
+      "title": "第七關：繁華將盡",
+      "text": "幾個月後，賈府債務浮上檯面，僕役被遣散，昔日熱鬧的大觀園逐漸空去。你手上仍有一些關係、名聲與選擇權，但不可能保住所有人與所有事。",
+      "variants": [
+        {"condition": {"flags_all": ["reformed_rules"]}, "text": "你推動留下的書面規則，成為清點財物與公平遣散少數可用的依據。"},
+        {"condition": {"flags_all": ["mapped_factions"]}, "text": "你早已看清各方去向，知道誰會轉身、誰仍可能合作。"},
+        {"condition": {"flags_all": ["protected_friend"]}, "text": "青禾帶著幾位受過幫助的人來找你，願意共同安排新的生活。"},
+        {"condition": {"flags_all": ["accepted_marriage"]}, "text": "婚姻安排提供了一處避風港，卻也要求你與賈府及舊友保持距離。"},
+        {"condition": {"flags_all": ["refused_marriage"]}, "text": "你提出的自立計畫如今不再是假設，而成了必須立刻採取的路。"}
+      ],
+      "options": [
+        {
+          "id": "s7a", "text": "留下整頓帳目與安置眾人，盡力保存可延續的部分",
+          "response": "你沒有幻想恢復昔日繁華，而是把有限資源分配給最迫切的人。府邸縮小了，仍有人因你的安排獲得去處。",
+          "effects": {"trust": 6, "family_reputation": 13, "personal_freedom": -6, "emotional_stability": -2, "self_protection": 5},
+          "tags": ["pragmatic"], "sets_flags": ["stayed_to_rebuild"],
+          "conditional_effects": [
+            {"condition": {"flags_any": ["reformed_rules", "mapped_factions"]}, "effects": {"trust": 7, "emotional_stability": 5, "self_protection": 5}, "response_addon": "先前建立的規則與情報，使整頓不必完全從混亂開始。"}
+          ],
+          "reason": "你承擔現實責任，以制度與協調保存仍能延續的生活。"
+        },
+        {
+          "id": "s7b", "text": "帶著願意同行的人離開，建立較小但可自主的生活",
+          "response": "你告別熟悉的園子，沒有帶走所有記憶，卻帶走彼此願意繼續照顧的承諾。",
+          "effects": {"trust": 12, "family_reputation": -8, "personal_freedom": 18, "emotional_stability": 7, "self_protection": 1},
+          "tags": ["emotional", "awakening"], "sets_flags": ["left_with_allies"],
+          "conditional_effects": [
+            {"condition": {"flags_any": ["protected_friend", "found_ally", "generous_poet"]}, "effects": {"trust": 8, "self_protection": 7}, "response_addon": "過去守住的友誼成為新生活的住處、工作與互助網絡。"}
+          ],
+          "reason": "你把人脈與自主轉化為退路；曾經維護的關係決定離開是否只是孤身逃亡。"
+        },
+        {
+          "id": "s7c", "text": "先保存重要帳冊與自己的資源，等局勢明朗再決定去留",
+          "response": "你保住了證據、盤纏與選擇權，沒有立刻成為任何人的依靠，也避免被一同拖垮。",
+          "effects": {"trust": -6, "family_reputation": -2, "personal_freedom": 8, "emotional_stability": 3, "self_protection": 16},
+          "tags": ["protective", "awakening"], "sets_flags": ["preserved_exit"],
+          "conditional_effects": [
+            {"condition": {"flags_all": ["kept_evidence"]}, "effects": {"family_reputation": 5, "personal_freedom": 5}, "response_addon": "你保存的證據證明部分債務責任，使自己與幾位無辜者免於被追究。"}
+          ],
+          "reason": "你先確保不被體制一同吞沒，保留未來選擇，但關係可能因此疏遠。"
+        }
+      ]
+    }
+  ],
+  "endings": {
+    "真相覺醒型": {
+      "discovery_rule":{"clues":["rumor_link"],"memories":["witnessed"],"flags_all":["hearing_companion","protected_friend"],"state_gte":{"trust":40}},
+      "turning_point":"那夜留存的兩份墨樣，經你與友人作證，終於能和替青禾查驗的記錄一道攤開。",
+      "summary":"旁人都散了，案上還留著兩張薄紙。你念出相同的錯字，有人終於肯從簾後走出，說出自己當晚所見。",
+      "gained":"一份有人願意署名的證詞，和青禾親口說明的機會。",
+      "lost":"一條可以佯作不知、繼續與兩邊往來的退路。",
+      "other_possibilities":"紙也可以收進袖裡。未曾公開的情分，或許另有一種活法。",
+      "reflection_questions":["若作證會牽動友人的名聲，你會把話說到哪裡？","哪一刻，你決定替別人留下說話的位置？"]
+    },
+    "毫無退路型": {
+      "summary": "你一次次把立場攤在眾人面前，卻沒有留下證據、界線或可撤退的安排。當新的責任落下時，你已無法安全承擔，只得提前離開局勢中心。",
+      "gained": "你保住了坦率與行動勇氣。",
+      "lost": "你缺少能保護自己與延續選擇的退路。",
+      "other_possibilities": "勇敢表態之外，保存證據、安排資源與設定界線也能讓行動持續。",
+      "reflection_questions": ["你是否常在承諾之後，才開始思考自己的承受能力？", "哪一種界線能讓你的善意走得更久？"]
+    },
+    "孤立離園型": {
+      "summary": "長期的沉默與關係斷裂使你失去可求助的人。當新的風波出現，你只能暫時離開大觀園，重新建立支持網絡。",
+      "gained": "你不必再勉強維持表面的往來。",
+      "lost": "缺少可信任的人，使資訊、情感與實際援助都變得有限。",
+      "other_possibilities": "更早說明需要、回應善意或建立一兩段可靠關係，可能改變處境。",
+      "reflection_questions": ["遇到困難時，你是否知道可以向誰提出具體請求？", "保護自己與切斷所有連結之間，還有哪些可能？"]
+    },
+    "家門難容型": {
+      "summary": "家中對你的誤解累積到難以挽回，連合理主張也不再被信任。你被迫離開原本的位置，重新尋找能容納自己的生活。",
+      "gained": "你不必再把全部力氣用在爭取家族認可。",
+      "lost": "你失去原有身分提供的資源與發言位置。",
+      "other_possibilities": "保留原則的同時，讓可信任者理解你的動機，可能避免聲望完全耗盡。",
+      "reflection_questions": ["你會為了忠於自己承受多少群體誤解？", "當認可不可得時，你還能從哪裡建立身分感？"]
+    },
+    "命運代定型": {
+      "summary": "你為了避免衝突而一再交出決定權，最後家族替你定下婚姻與去向。生活得到安排，卻幾乎沒有留下你的聲音。",
+      "gained": "你暫時獲得群體保護與明確安排。",
+      "lost": "你失去選擇生活方向與重新談判的空間。",
+      "other_possibilities": "不必一次決裂；提出條件、延後決定與累積資源也能逐步增加自主。",
+      "reflection_questions": ["你最容易在哪一類決定中把選擇權交給別人？", "你可以先爭取哪一個最小但真實的自主空間？"]
+    },
+    "定心破局型": {
+      "summary": "接連的風波沒有耗盡你的心力。你看清哪些衝突值得承擔，主動結束無止境的拉扯，帶著清楚計畫走向下一段生活。",
+      "gained": "你得到穩定判斷與在壓力下持續行動的能力。",
+      "lost": "你仍需告別部分熟悉關係，不可能只靠意志保住所有人。",
+      "other_possibilities": "穩定不代表獨自承擔；讓支持者參與，能使新生活更可持續。",
+      "reflection_questions": ["什麼做法最能真正恢復你的心力？", "堅持與過度承擔之間，你如何辨認界線？"]
+    },
+    "眾友相扶型": {
+      "summary": "你過去建立的關係在關鍵時刻形成互助網絡。眾人不願再讓你獨自承擔，提前為你安排了離園後的住處與工作。",
+      "gained": "你得到可靠支持、資訊與共同生活的可能。",
+      "lost": "他人的期待也可能讓你難以拒絕更多責任。",
+      "other_possibilities": "接受支持的同時保留界線，能避免人脈變成新的負擔。",
+      "reflection_questions": ["你是否能安心接受別人的幫助，而不立刻用更多付出償還？", "哪些關係是互助，哪些關係正在依賴你維持？"]
+    },
+    "家門倚重型": {
+      "summary": "你在家中的聲望已高到所有難題都被交到你手上。長輩提前讓你接掌部分家務，你獲得影響力，也再難置身事外。",
+      "gained": "你得到正式發言權與改變制度的機會。",
+      "lost": "家族責任壓縮了個人時間，成功也可能使他人過度依賴你。",
+      "other_possibilities": "分工、授權與拒絕部分責任，能避免聲望成為枷鎖。",
+      "reflection_questions": ["別人信任你的能力時，你是否也能說出自己的負荷？", "哪些責任應由制度分擔，而不是由最可靠的人承擔？"]
+    },
+    "自立門戶型": {
+      "summary": "你已累積足夠自主與具體計畫，不再需要等待家族替你決定。你提前離府，開始建立能由自己選擇的生活。",
+      "gained": "你得到清楚方向、行動空間與重新定義關係的自由。",
+      "lost": "離開原有保護後，生活成本與後果也必須由自己承擔。",
+      "other_possibilities": "自主若有人脈與自保能力支持，會比單純離開更穩固。",
+      "reflection_questions": ["自由對你而言最具體的樣子是什麼？", "你需要哪些資源，才能讓自主不是短暫衝動？"]
+    },
+    "持證身退型": {
+      "summary": "你掌握了足夠證據、資源與退路，已不必繼續捲入權力拉扯。你選擇提前退出，保住自己與少數無辜者。",
+      "gained": "你得到安全界線與不被局勢吞沒的能力。",
+      "lost": "過度謹慎也可能使親近的人感到你始終保留距離。",
+      "other_possibilities": "有退路後仍可選擇適度信任，讓自保不必等於孤立。",
+      "reflection_questions": ["你的防備是在保護界線，還是在阻止任何人靠近？", "安全感足夠時，你願意把多少真實想法交給別人？"]
+    },
+    "守護情感型": {
+      "summary": "在家族秩序逐漸崩解時，你把可信任的人與彼此的承諾保留下來。你未必擁有最大的權力，卻不再孤身面對變局。",
+      "gained": "你得到能延續至府外的信任、互助與較真實的關係。",
+      "lost": "你可能失去部分家族認可、安穩位置，或無法挽回的舊日體面。",
+      "other_possibilities": "若更重視制度與資源配置，可能走向現實協調；若更強調人生界線與離開舊秩序，可能走向自我覺醒。",
+      "reflection_questions": ["當一個群體走向衰敗時，你最想保住的是制度、關係，還是自己的選擇權？", "你曾經給出的善意，是否真的形成了能彼此承接的支持網？"]
+    },
+    "現實協調型": {
+      "summary": "你用證據、協商與制度處理衝突，在無法保全一切的局面裡，讓更多人仍有可走的路。",
+      "gained": "你得到可執行的結果、較高的家族信任，以及在混亂中配置資源的能力。",
+      "lost": "部分情感與真相未必獲得完整承認，你也可能長期背負他人的期待。",
+      "other_possibilities": "若更直接維護具體的人，可能走向守護情感；若把自主與界線放在首位，可能走向自我覺醒。",
+      "reflection_questions": ["一個能落實但不完全公平的方案，在什麼情況下值得接受？", "當你擅長收拾局面時，如何避免所有責任最後都落到自己身上？"]
+    },
+    "自我覺醒型": {
+      "summary": "你逐步辨認哪些責任出於選擇、哪些只是他人施加的命運，並為自己與同行者開出新的生活方向。",
+      "gained": "你得到較清楚的價值界線、自主空間，以及離開舊秩序的可能。",
+      "lost": "你失去部分熟悉的歸屬、家族肯定與過去能提供的保護。",
+      "other_possibilities": "若留下整頓資源，可能走向現實協調；若把陪伴與互助放在個人界線之前，可能走向守護情感。",
+      "reflection_questions": ["獲得自由卻失去部分歸屬，對你而言是交換、犧牲，還是成長？", "當舊有環境已不能支持你時，你需要哪些資源才能真正離開？"]
+    },
+    "身心耗竭型": {
+      "summary": "長期壓抑、孤立或承擔超出負荷的責任，使你的心力降到臨界點。你無法繼續處理府中衝突，只能暫時離開並接受休養與照顧。",
+      "gained": "你終於停止勉強自己，讓身心安全重新成為優先事項。",
+      "lost": "你暫時失去參與後續決策與改變局勢的機會，有些關係也來不及處理。",
+      "other_possibilities": "在更早的關卡建立人脈、說明界線、保留退路或選擇恢復心力的方案，可能避免提前結束。",
+      "reflection_questions": ["你通常在什麼時候才承認自己已經超出負荷？", "除了獨自忍耐，你可以向哪些人或資源求助？"]
+    }
+  }
+}
